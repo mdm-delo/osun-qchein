@@ -80,15 +80,28 @@ surplus of the work (see issues labeled `paket`). Rules for agents:
 - `test_mandate.py` — 10/10 checks: inside mandate, per-tx and total caps,
   stranger recipient, wrong network, expiry, revocation, child narrowing,
   child widening blocked, stable fact hash.
+- `pocket_ton.py` — TON testnet pocket v0.1: friendly-address parsing with
+  CRC and testnet-flag checks (a mainnet address cannot become a pocket),
+  transfers exist only as unsigned intents inside the mandate — per-tx and
+  total limits, allowlist, expiry and a 0.01 GRAM fee reserve are checked
+  before signing, and every intent carries a fact hash for the registry.
+  No keys and no network access in the module; signing stays with the
+  pocket key holder, outside it.
+- `test_pocket_ton.py` — 8/8 checks: testnet address parsing, CRC
+  corruption rejected, mainnet pocket rejected, intent inside mandate,
+  per-tx limit refused, recipient outside allowlist refused, fee reserve
+  kept, expired mandate refused.
 
-Run: `python3 test_mandate.py` → `10/10`.
+Run: `python3 test_mandate.py` → `10/10`;
+`python3 test_pocket_ton.py` → `8/8`.
 
 ## Status and next steps
 
-Done: architecture, policy engine, tests 10/10, HackerOne researcher
-account for the bounty contour that funds the surplus.
-Next: founder-signed mandate, TON testnet pocket next to ImprintSBT v2,
-fact hashes into the imprint registry, `.qchein` name resolution
+Done: architecture, policy engine (tests 10/10), TON testnet pocket as
+unsigned intents inside the mandate (tests 8/8, issue #7),
+HackerOne researcher account for the bounty contour that funds the surplus.
+Next: founder-signed mandate, signing a testnet intent with the pocket
+key holder, fact hashes into the imprint registry, `.qchein` name resolution
 (human / agent / home / service in one address space; the suffix itself
 grants no security — the protocol does).
 
