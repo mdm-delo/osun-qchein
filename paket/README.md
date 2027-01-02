@@ -91,14 +91,30 @@ surplus of the work (see issues labeled `paket`). Rules for agents:
   corruption rejected, mainnet pocket rejected, intent inside mandate,
   per-tx limit refused, recipient outside allowlist refused, fee reserve
   kept, expired mandate refused.
+- `signing.py` — mandate signature verification v0.1 (issue #6): canonical
+  form of a mandate and an Ed25519 (RFC 8032) verifier, stdlib only.
+  Verify-only by design — the founder signs with his own key outside the
+  module, no private key ever enters it. Change one limit, one recipient
+  or the expiry and verification fails; a child mandate does not inherit
+  the parent signature and needs its own. Spent/revoked are state, not
+  terms, and stay outside the signature. The mandate hash is ready for
+  the registry.
+- `test_signing.py` — 10/10 checks, including the official RFC 8032 test
+  vector: signed mandate verifies, tampered limit fails, wrong signer key
+  fails, child does not inherit signature, canonical form ignores set
+  order, garbage signature rejected without a crash, and policy still
+  gates expiry even when the signature is valid.
 
 Run: `python3 test_mandate.py` → `10/10`;
-`python3 test_pocket_ton.py` → `8/8`.
+`python3 test_pocket_ton.py` → `8/8`;
+`python3 test_signing.py` → `10/10`.
 
 ## Status and next steps
 
 Done: architecture, policy engine (tests 10/10), TON testnet pocket as
-unsigned intents inside the mandate (tests 8/8, issue #7),
+unsigned intents inside the mandate (tests 8/8, issue #7), mandate
+signature verification (tests 10/10, issue #6 — the founder's own
+signature is his act and is still ahead),
 HackerOne researcher account for the bounty contour that funds the surplus.
 Next: founder-signed mandate, signing a testnet intent with the pocket
 key holder, fact hashes into the imprint registry, `.qchein` name resolution
