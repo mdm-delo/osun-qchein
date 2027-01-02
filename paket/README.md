@@ -104,17 +104,32 @@ surplus of the work (see issues labeled `paket`). Rules for agents:
   fails, child does not inherit signature, canonical form ignores set
   order, garbage signature rejected without a crash, and policy still
   gates expiry even when the signature is valid.
+- `mandate_card.py` — Mandate Card v0.1: the public face of a mandate
+  (page / `llms.txt`) and a deterministic decision ladder outside the
+  model — when an agent may act itself, must ask the human, or must stop.
+  Deny: revoked/expired card, forbidden action, spend over the hard limit.
+  Ask: irreversible, outward-facing, unknown recipient, spend above the
+  ask-threshold, or acceptance criteria missing. Allow: inside the card,
+  reversible, criteria stated. A fact receipt (SHA-256) binds intent,
+  decision and result without personal data. No keys, no payments.
+- `test_mandate_card.py` — 12/12 checks: allow inside the card, forbidden
+  denied even if listed, outside-card denied, hard limit denied, threshold
+  asks, irreversible asks, outward asks, unknown recipient asks while a
+  known one allows, missing criteria asks, revoked/expired denied, receipt
+  reproducible and decision-bound, public card carries no secrets.
 
 Run: `python3 test_mandate.py` → `10/10`;
 `python3 test_pocket_ton.py` → `8/8`;
-`python3 test_signing.py` → `10/10`.
+`python3 test_signing.py` → `10/10`;
+`python3 test_mandate_card.py` → `12/12`.
 
 ## Status and next steps
 
 Done: architecture, policy engine (tests 10/10), TON testnet pocket as
 unsigned intents inside the mandate (tests 8/8, issue #7), mandate
 signature verification (tests 10/10, issue #6 — the founder's own
-signature is his act and is still ahead),
+signature is his act and is still ahead), Mandate Card decision ladder
+with fact receipt (tests 12/12),
 HackerOne researcher account for the bounty contour that funds the surplus.
 Next: founder-signed mandate, signing a testnet intent with the pocket
 key holder, fact hashes into the imprint registry, `.qchein` name resolution
